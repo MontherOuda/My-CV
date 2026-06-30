@@ -1,8 +1,8 @@
 *{
     margin: 0;
     padding: 0;
-    background-color: black;
-    color: white;
+    background-color: var(--bg-color);
+    color: var(--text-color);
     font-family: 'Bricolage Grotesque', sans-serif;
     font-family: 'Inter', sans-serif;
     font-family: 'Open Sans', sans-serif;
@@ -15,12 +15,18 @@
 }
 :root{
     --main-color:#FF4900;
+    --bg-color:#000000;
+    --text-color:#ffffff;
+    --surface-color:#333333;
+    --surface-border:#3d3d3d;
+    --muted-color:#bdbdbd;
 }
-body{
-    background-color: black;
-}
-header{
-    background-color: black;
+body.light-mode{
+    --bg-color:#f6f6f6;
+    --text-color:#1e1e1e;
+    --surface-color:#ffffff;
+    --surface-border:#d7d7d7;
+    --muted-color:#555555;
 }
 nav{
     margin-top: 10px;
@@ -31,7 +37,7 @@ nav{
     
 }
 nav h1{
-    color: white;
+    color: var(--text-color);
 }
 nav ul{
     display: flex;
@@ -54,7 +60,7 @@ nav ul .active a{
     color: var(--main-color);
 }
 nav ul li a{
-    color:white ;
+    color:var(--text-color) ;
     text-decoration: none;
 
 }
@@ -76,6 +82,12 @@ nav ul li:hover a{
        top: 70px;
       display: none;
     }
+    #theme-toggle{
+      margin-left: auto;
+      margin-right: 12px;
+      padding: 6px 12px;
+      font-size: 13px;
+    }
 }
 #checkbox {
   display: none;
@@ -92,6 +104,17 @@ nav ul li:hover a{
   gap: 8px;
   transition-duration: .5s;
 
+}
+#theme-toggle{
+  border: 1px solid var(--main-color);
+  color: var(--main-color);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-weight: 600;
+}
+#theme-toggle:hover{
+  background-color: var(--main-color);
+  color: #fff;
 }
 .bars {
   width: 100%;
@@ -147,12 +170,15 @@ nav ul li:hover a{
        }
     }
 
+  
 .me{
 margin-top: 200px;
 }
+
 .me .container{
 display: flex;
 justify-content: space-between;
+align-items: center;
 }
 .me .text {
 display: flex;
@@ -197,7 +223,7 @@ right: 50%;
   font-weight: bold;
 text-align: center;
 text-decoration: none;
-color: white;
+color: var(--text-color);
 padding: 25px 45px;
 border: 1px solid transparent;
 border-radius: 10px;
@@ -209,8 +235,8 @@ border-radius: 10px;
 }
 .d-btn .my-work{
   color: var(--main-color);
-  border-color:#fff ;
-  background-color: #fff;
+  border-color:var(--surface-color) ;
+  background-color: var(--surface-color);
 }
 .me .text a:first-of-type:hover{
  background-color: white;
@@ -237,10 +263,10 @@ border-radius: 10px;
 }
 }
 .man-img img {
-  filter: grayscale();
+  filter: brightness(1.2);
     flex-basis: 65%;
-    width: 750px;
-    height: auto;
+    width: 500px;
+    height: 500px;
     margin-top: -100px;
     border-radius: 60%;
 }
@@ -262,17 +288,16 @@ border-radius: 10px;
       display: flex;
       justify-content: space-between;
     }
-    .skills img{
+    .skills img{ 
+      border-radius: 10px;
+      box-shadow: #dedadc 0px 0px 8px;
       width: 610px;
       height: 660px;
-      filter: grayscale();
+ 
       flex-basis: 45%;
       transition: 0.5s;
     }
-    .skills img:hover{
-      filter:none ;
 
-    }
     @media (max-width:991px) {
       .skills .container{
         display: flex;
@@ -363,7 +388,7 @@ border-radius: 10px;
       flex-basis: 30%;
       display: flex;
       justify-content: space-evenly;
-      background-color: #333;
+      background-color: var(--surface-color);
       align-items: center;
       margin-bottom:30px ;
       width: 440px;
@@ -371,7 +396,7 @@ border-radius: 10px;
     }
     .our-services .srv i{
       font-size: 40px;
-      background-color: #333;
+      background-color: var(--surface-color);
       color: var(--main-color);
     }
 
@@ -381,7 +406,7 @@ border-radius: 10px;
       font-size: 30px;
       margin-top:auto ;
       margin-bottom: auto;
-      background-color: #333;
+      background-color: var(--surface-color);
     }
     .our-services .srv:hover{
     background-color: var(--main-color);
@@ -424,6 +449,10 @@ border-radius: 10px;
        list-style: none;
        padding: 10px 20px;
     }
+    .portfolio .nav ul li:hover{
+    background-color: var(--main-color);
+    }
+ 
     .portfolio .nav ul .active{
     background-color: var(--main-color);
     }
@@ -548,7 +577,7 @@ margin-bottom: 40px;
 .drop form div input{
 width: 300px;
 height: 80px;
-border: 1px solid white;
+border: 1px solid var(--surface-border);
 border-radius: 2px;
 margin:0 20px 40px 0 ;
 }
@@ -562,13 +591,22 @@ outline: none;
 .drop form textarea{
 width: 620px;
 height: 220px;
-border: 1px solid white;
+border: 1px solid var(--surface-border);
 border-radius: 2px;
 margin-bottom: 30px;
 }
-.drop form textarea::placeholder{
+.drop form textarea::placeholder {
   padding-left: 20px;
   padding-top: 20px;
+}
+.drop form div input ,.drop form textarea,.drop form input{
+border-radius: 10px;
+box-shadow: #dedadc 0px 0px 5px;
+border: none 0px;
+}
+.drop form input:focus ,.drop form textarea:focus{
+  outline: none;
+
 }
 @media (max-width:768px) {
   footer{
@@ -590,3 +628,80 @@ border-radius: 4px;
   background-color:white;
   color: var(--main-color);
   }
+
+.footer-bottom{
+  margin-top: 70px;
+  padding-top: 25px;
+  border-top: 1px solid var(--surface-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.footer-bottom p{
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted-color);
+}
+.social-links{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.social-links a{
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--surface-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.social-links a i{
+  color: var(--text-color);
+  background-color: transparent;
+  font-size: 14px;
+}
+.social-links a:hover{
+  background-color: var(--main-color);
+  border-color: var(--main-color);
+}
+@media (max-width:768px) {
+  .footer-bottom{
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.reveal-item{
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-item.reveal-visible{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#backToTop{
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 1px solid var(--main-color);
+  background-color: var(--main-color);
+  color: #fff;
+  display: none;
+  z-index: 999;
+}
+#backToTop i{
+  background-color: transparent;
+  color: #fff;
+}
+#backToTop:hover{
+  filter: brightness(1.1);
+}
