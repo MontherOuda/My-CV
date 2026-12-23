@@ -1,13 +1,13 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MY CV</title>
-  <link rel="stylesheet" href="css/normalize.CSS">
-  <link rel="stylesheet" href="css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/all.min.css">
+  <meta name="description"
+    content="Portfolio of Monther Owda, a full-stack web developer building responsive interfaces, interactive frontends, and Laravel-based web applications.">
+  <title>Monther Owda | Full-Stack Developer</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,14 +15,38 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
     rel="stylesheet">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script>
+    (function () {
+      try {
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduce && !sessionStorage.getItem("cv-intro-seen")) {
+          document.documentElement.classList.add("intro-pending");
+        }
+      } catch (e) { }
+    })();
+  </script>
 </head>
 
 <body>
+  <div class="site-intro" id="site-intro" aria-hidden="true">
+    <div class="site-intro__inner">
+      <div class="site-intro__line"><span></span></div>
+    </div>
+    <button class="site-intro__skip" id="intro-skip" type="button" aria-label="Skip intro">Skip</button>
+  </div>
   <header id="home">
-    <nav class="container">
-      <h1 class="logo">cod<span style="color:#FF4900;">E</span>r</h1>
+    <nav class="site-navbar" aria-label="Primary navigation">
+      <a href="#home" class="logo" aria-label="coder home">cod<span>E</span>r</a>
 
-      <ul class="nav-links">
+      <ul class="nav-links" id="primary-navigation">
         <li class="active"><a href="#home">Home</a></li>
         <li><a href="#about">About Me</a></li>
         <li><a href="#services">Services</a></li>
@@ -30,28 +54,36 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
 
-      <button id="theme-toggle" type="button" aria-label="Toggle Theme">
-        <i class="fa-solid fa-moon"></i>
-      </button>
+      <div class="nav-actions">
+        <a class="nav-cta" href="#contact">Hire Me</a>
 
-      <input type="checkbox" id="checkbox">
-      <label for="checkbox" class="toggle">
-        <div class="bars" id="bar1"></div>
-        <div class="bars" id="bar2"></div>
-        <div class="bars" id="bar3"></div>
-      </label>
+        <button id="theme-toggle" type="button" aria-label="Toggle Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <button class="toggle" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"
+          aria-controls="primary-navigation">
+          <span class="bars" id="bar1"></span>
+          <span class="bars" id="bar2"></span>
+          <span class="bars" id="bar3"></span>
+        </button>
+      </div>
     </nav>
 
     <div class="me">
       <div class="container">
         <div class="text">
           <p class="greeting-badge">Hello, I am</p>
-          <h1>Eng.Monther</h1>
-          <p class="role-subtitle">A Professional Web Developer</p>
+          <h1>Monther Owda</h1>
+          <p class="role-subtitle">Full-Stack Web Developer</p>
           <div class="d-btn">
-            <a href="#contact" class="btn-primary">Download CV</a>
-            <a class="my-work btn-secondary" href="#portfolio">My Work</a>
+            <a href="#contact" class="btn-primary">Contact Me</a>
+            <a class="my-work btn-secondary" href="#portfolio">View Projects</a>
           </div>
+          <a class="scroll-cue" href="#about" aria-label="Scroll to explore">
+            <span class="scroll-cue__icon" aria-hidden="true"><i class="fa-solid fa-arrow-down"></i></span>
+            <span>Scroll to explore</span>
+          </a>
           <div class="stats-row">
             <div class="stat">
               <span class="stat-number">3+</span>
@@ -69,7 +101,7 @@
         </div>
         <div class="man-img">
           <div class="img-wrapper">
-            <img src="img/me2.jpg" alt="me">
+            <img src="img/me2.jpg" alt="Monther Owda profile photo">
           </div>
         </div>
       </div>
@@ -78,22 +110,24 @@
 
   <section class="skills" id="about">
     <div class="container">
-      <img src="img/shutterstock_2.jpg" alt="sh">
+      <img src="img/shutterstock_2.jpg" alt="Developer workspace" loading="lazy">
       <div class="text">
-        <h3>Read About My Life <br>
-          Struggle Story!</h3>
-        <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem totam rem aperiam, eaque ipsa quae ab illo
-          inventore veritatis et is the quasi architecto beatae vitae dicta sunt explicabo.</p>
+        <h3>Focused on Clean Code, <br>
+          <span>Reliable User Experiences.</span>
+        </h3>
+        <p>I build responsive websites and web applications with clear structure, smooth interactions, and maintainable
+          code. My work combines frontend detail with practical backend thinking so every interface feels polished and
+          works reliably.</p>
 
         <div class="skill">
           <div class="prog-holder">
-            <h4>Html &amp; Css</h4>
+            <h4>HTML &amp; CSS</h4>
             <div class="prog">
               <span style="width: 90%" data-progress="90%"></span>
             </div>
           </div>
           <div class="prog-holder">
-            <h4>bootstrap</h4>
+            <h4>Bootstrap</h4>
             <div class="prog">
               <span style="width: 85%" data-progress="85%"></span>
             </div>
@@ -105,7 +139,7 @@
             </div>
           </div>
           <div class="prog-holder">
-            <h4>Php</h4>
+            <h4>Php Laravel</h4>
             <div class="prog">
               <span style="width: 70%" data-progress="70%"></span>
             </div>
@@ -119,34 +153,34 @@
     <div class="container">
       <div class="main-heading">
         <h2>
-          Our Services
+          Services
         </h2>
-        <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem totam rem aperiam, eaque ipsa quae ab illo
-          inventore veritatis et is the quasi <br> architecto beatae vitae dicta sunt explicabo.</p>
+        <p>From landing pages to full web applications, I focus on building fast, responsive, and easy-to-maintain
+          digital products.</p>
       </div>
       <div class="our-services">
         <div class="srv">
           <i class="fa-brands fa-html5"></i>
-          <p>HTML</p>
-          <span class="srv-desc">Semantic & accessible markup structures</span>
+          <p>Semantic Markup</p>
+          <span class="srv-desc">Accessible page structures that search engines and users can understand.</span>
           <i class="fa-solid fa-arrow-right"></i>
         </div>
         <div class="srv">
           <i class="fa-brands fa-css3-alt"></i>
-          <p>CSS</p>
-          <span class="srv-desc">Modern layouts, animations & responsive design</span>
+          <p>Responsive UI</p>
+          <span class="srv-desc">Modern layouts, clean styling, and mobile-first interfaces.</span>
           <i class="fa-solid fa-arrow-right"></i>
         </div>
         <div class="srv">
           <i class="fa-brands fa-js"></i>
-          <p>JavaScript</p>
-          <span class="srv-desc">Interactive experiences & dynamic web apps</span>
+          <p>Interactive Frontend</p>
+          <span class="srv-desc">Dynamic components, smooth interactions, and practical UX details.</span>
           <i class="fa-solid fa-arrow-right"></i>
         </div>
         <div class="srv">
           <i class="fa-brands fa-laravel"></i>
-          <p>Laravel</p>
-          <span class="srv-desc">Full-stack backend & API development</span>
+          <p>Laravel Backend</p>
+          <span class="srv-desc">Database-driven dashboards, APIs, authentication, and admin workflows.</span>
           <i class="fa-solid fa-arrow-right"></i>
         </div>
       </div>
@@ -157,50 +191,41 @@
     <div class="container">
       <div class="main-heading">
         <h2>
-          Our Portfolio
+          Selected Work
         </h2>
-        <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem totam rem aperiam, eaque ipsa quae ab illo
-          inventore veritatis et is the quasi architecto beatae vitae dicta sunt explicabo.</p>
+        <p>A focused selection of interfaces and application concepts showing frontend polish, responsive layouts, and
+          practical development skills.</p>
       </div>
       <div class="portfolio">
-        <div class="nav">
-          <ul>
-            <li class="active" data-filter="all">ALL</li>
-            <li data-filter="web-development"> Web development </li>
-            <li data-filter="ui-ux">UI/UX</li>
-            <li data-filter="web-design"> Web Design</li>
-          </ul>
+
+        <div class="portfolio-3d-wrap" id="portfolio-3d-wrap" hidden>
+          <div class="portfolio-3d-stage" id="portfolio-3d-stage" tabindex="0" role="region"
+            aria-label="Interactive 3D project gallery. Drag, use Shift plus scroll, or press left and right arrow keys to browse projects.">
+            <canvas id="portfolio-3d-canvas"></canvas>
+            <div class="portfolio-3d-controls">
+              <button type="button" class="portfolio-3d-arrow" id="portfolio-prev" aria-label="Previous project">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button type="button" class="portfolio-3d-arrow" id="portfolio-next" aria-label="Next project">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+            <div class="portfolio-3d-hint" aria-hidden="true">
+              <span><i class="fa-solid fa-arrows-left-right"></i> Drag, Shift+Scroll, or Arrow Keys</span>
+            </div>
+            <div class="sr-only" id="portfolio-3d-live" aria-live="polite"></div>
+          </div>
         </div>
 
-        <div class="proto-img row  align-items-center">
-
-          <div class="box col-sm-12 col-md-6 col-lg-4 mt-3 mb-3" data-work="Web Development">
-            <img class="  img-fluid" src="img/proto1.png" alt="">
-          </div>
-          <div class="box col-sm-12 col-md-6 col-lg-4 mt-3 mb-3" data-work="UI/UX Design">
-            <img class=" img-fluid" src="img/proto2.png" alt="">
-          </div>
-          <div class="box col-sm-12 col-md-6 col-lg-4 mt-3 mb-3" data-work="Web Design">
-            <img class=" img-fluid" src="img/proto3.png" alt="">
-          </div>
-          <div class="box col-sm-12 col-md-6 col-lg-4 mt-3 mb-3" data-work="Web Development">
-            <img class=" img-fluid" src="img/proto4.png" alt="">
-          </div>
-          <div class="box col-sm-12 col-md-6 col-lg-4 mt-3 mb-3" data-work="UI/UX Design">
-            <img class=" img-fluid" src="img/proto5.png" alt="">
-          </div>
-
-          <div class="box col-sm-12 col-md-6 col-lg-4 mt-3 mb-3" data-work="Web Design">
-            <img class="img-fluid" src="img/proto6.png" alt="">
-          </div>
-        </div>
+        <div class="proto-img" id="portfolio-grid"></div>
       </div>
+    </div>
   </section>
 
   <section class="freelancing">
     <div class="freelance-content">
       <p>Have any Project in Mind?</p>
-      <h3>I'm Available for Freelancing</h3>
+      <h3>I'm available for freelance projects and full-stack web work.</h3>
       <a href="#contact" class="btn-primary">Hire Me!</a>
     </div>
   </section>
@@ -209,59 +234,99 @@
     <div class="container">
       <div class="call-us">
         <div class="contact">
-          <h2>Contact Us</h2>
-          <p>Let's make something new, different and more meaningful or make things more visual and conceptual.</p>
-          <div class="info-items">
-            <div class="info-item">
-              <i class="fa-solid fa-phone"></i>
-              <span>+970568826030</span>
-            </div>
-            <div class="info-item">
-              <i class="fa-solid fa-envelope"></i>
-              <span>monmohoda44@gmail.com</span>
-            </div>
-            <div class="info-item">
-              <i class="fa-solid fa-location-dot"></i>
-              <span>Palestine, Gaza</span>
-            </div>
+          <span class="contact-badge">Direct Contact</span>
+          <h2>Let's Build Something</h2>
+          <p>Tell me about your website, dashboard, landing page, or Laravel project. Reach out directly on WhatsApp,
+            phone, or email for a quick reply.</p>
+          <div class="contact-actions">
+            <a href="https://wa.me/970568826030" target="_blank" rel="noopener noreferrer"
+              class="btn-primary btn-whatsapp">
+              <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+            </a>
+            <a href="mailto:monmohoda44@gmail.com" class="btn-secondary">
+              <i class="fa-solid fa-envelope"></i> Send Email
+            </a>
           </div>
         </div>
 
-        <div class="drop">
-          <h1>Drop Line</h1>
-          <form action="">
-            <div class="form-row">
-              <input type="text" placeholder="Name" required>
-              <input type="email" placeholder="Email" required>
+        <div class="info-items">
+          <a class="info-item" href="https://wa.me/970568826030" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-whatsapp"></i>
+            <div class="info-text">
+              <span class="info-label">WhatsApp</span>
+              <span class="info-value">+970 568 826 030</span>
             </div>
-            <div class="form-row">
-              <input type="text" placeholder="Phone">
-              <input type="number" placeholder="Budget">
+          </a>
+          <a class="info-item" href="tel:+970568826030">
+            <i class="fa-solid fa-phone"></i>
+            <div class="info-text">
+              <span class="info-label">Phone</span>
+              <span class="info-value">+970 568 826 030</span>
             </div>
-            <textarea placeholder="Message ..." required></textarea>
-            <input type="submit" value="Submit">
-          </form>
+          </a>
+          <a class="info-item" href="mailto:monmohoda44@gmail.com">
+            <i class="fa-solid fa-envelope"></i>
+            <div class="info-text">
+              <span class="info-label">Email</span>
+              <span class="info-value">monmohoda44@gmail.com</span>
+            </div>
+          </a>
+          <div class="info-item info-item--static">
+            <i class="fa-solid fa-location-dot"></i>
+            <div class="info-text">
+              <span class="info-label">Location</span>
+              <span class="info-value">Palestine, Gaza</span>
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 Eng.Monther. All Rights Reserved.</p>
+        <p>&copy; 2026 Monther Owda. All Rights Reserved.</p>
         <div class="social-links">
-          <a href="https://www.facebook.com/monther.mohammed.2025?locale=ar_AR" aria-label="Facebook"><i
-              class="fa-brands fa-facebook-f"></i></a>
-          <a href="https://www.linkedin.com/in/monther-owda/" aria-label="LinkedIn"><i
-              class="fa-brands fa-linkedin-in"></i></a>
-          <a href="https://github.com/MontherOuda" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://wa.me/970568826030" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i
+              class="fa-brands fa-whatsapp"></i></a>
+          <a href="https://www.facebook.com/monther.mohammed.2025?locale=ar_AR" target="_blank"
+            rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://www.linkedin.com/in/monther-owda/" target="_blank" rel="noopener noreferrer"
+            aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://github.com/MontherOuda" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i
+              class="fa-brands fa-github"></i></a>
         </div>
       </div>
-
     </div>
   </footer>
   <button id="backToTop" type="button" aria-label="Back to top">
     <i class="fa-solid fa-arrow-up"></i>
   </button>
-  <script src="js/jq.js"></script>
-  <script src="js/main.js"></script>
+
+  <div class="project-modal" id="project-modal" aria-hidden="true">
+    <div class="project-modal__backdrop" data-close-modal></div>
+    <article class="project-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="project-modal__close" type="button" aria-label="Close project details" data-close-modal>
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img id="modal-image" src="" alt="">
+      <div class="project-modal__content">
+        <span id="modal-type" class="project-modal__type"></span>
+        <h3 id="modal-title"></h3>
+        <p id="modal-description"></p>
+        <div class="project-modal__meta">
+          <strong>Tech Stack</strong>
+          <span id="modal-tech"></span>
+        </div>
+        <div class="project-modal__actions">
+          <a id="modal-demo" class="btn-primary" href="#" target="_blank" rel="noopener">Live Demo</a>
+          <a id="modal-github" class="btn-secondary" href="#" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 
 </html>
