@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "framework": null,
+  "installCommand": "npm ci --prefix vue-app",
+  "buildCommand": "npm run build --prefix vue-app",
+  "outputDirectory": "vue-app/dist"
+}
