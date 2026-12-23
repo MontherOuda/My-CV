@@ -2,7 +2,6 @@
 import { nextTick, onMounted, onUnmounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { PROJECTS } from "../../data/projects.js";
-import ProjectModal from "../ProjectModal.vue";
 import { useGSAP } from "../../composables/useGSAP.js";
 import WordReveal from "../WordReveal.vue";
 
@@ -11,7 +10,6 @@ const { gsap, ScrollTrigger } = useGSAP();
 const container = ref(null);
 const sphereViewport = ref(null);
 const sphereTrack = ref(null);
-const selectedProject = ref(null);
 const activeProjectIndex = ref(0);
 const isSphereMode = ref(false);
 
@@ -150,12 +148,17 @@ function setupSphereWork() {
   nextTick(() => ScrollTrigger.refresh());
 }
 
-function handleCardClick(project, index) {
+function openProject(project) {
+  window.open(project.demo, "_blank", "noopener,noreferrer");
+}
+
+function handleCardClick(event, project, index) {
   if (isSphereMode.value && index !== activeProjectIndex.value) {
+    event.preventDefault();
     scrollToProject(index);
     return;
   }
-  selectedProject.value = project;
+  openProject(project);
 }
 
 function scheduleRefresh() {
@@ -210,18 +213,20 @@ onUnmounted(() => {
               v-for="(project, index) in PROJECTS"
               :key="project.id"
               class="box"
-              @click="handleCardClick(project, index)"
+              @click="handleCardClick($event, project, index)"
             >
               <img :src="project.image" :alt="project.alt" loading="lazy" />
-              <button
+              <a
                 class="project-trigger"
-                type="button"
-                :aria-label="`${t('work.viewCaseStudy')}: ${project.title}`"
-                @click.stop="selectedProject = project"
+                :href="project.demo"
+                target="_blank"
+                rel="noopener noreferrer"
+                :aria-label="`${t('work.visitSite')}: ${project.title}`"
+                @click.stop
               >
                 <span>{{ project.shortTitle || project.title }}</span>
-                <small>{{ t("work.viewCaseStudy") }}</small>
-              </button>
+                <small>{{ t("work.visitSite") }}</small>
+              </a>
             </div>
           </div>
 
@@ -267,6 +272,5 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <ProjectModal :project="selectedProject" @close="selectedProject = null" />
   </section>
 </template>

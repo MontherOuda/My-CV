@@ -48,7 +48,7 @@ export const messages = {
       },
       scrollHint: "Keep scrolling to explore selected work",
       selectedWork: "Selected work",
-      viewCaseStudy: "View Case Study",
+      visitSite: "Visit Website",
       modal: {
         type: "Project Details",
         stack: "Tech Stack",
