@@ -7,7 +7,7 @@ export const PROJECTS = [
     type: "E-Commerce Website",
     description: "A fashion storefront with a bold product presentation and responsive shopping experience.",
     tech: "HTML, CSS, JavaScript",
-    image: "/img/proto1.png",
+    image: "/img/projects/dummy.png",
     alt: "Dummy fashion storefront preview",
     demo: "https://dummy-navy-iota.vercel.app",
     github: "https://github.com/MontherOuda/dummy"
@@ -20,7 +20,7 @@ export const PROJECTS = [
     type: "Agency Website",
     description: "A creative agency landing page with a full screen hero, services, portfolio and contact sections.",
     tech: "HTML, CSS, JavaScript",
-    image: "/img/proto2.png",
+    image: "/img/projects/kasper.png",
     alt: "Kasper creative agency website preview",
     demo: "https://kasper-seven-ochre.vercel.app",
     github: "https://github.com/MontherOuda/template-3"
@@ -33,7 +33,7 @@ export const PROJECTS = [
     type: "Studio Website",
     description: "A responsive creative studio website with service details, project highlights and contact links.",
     tech: "HTML, Bootstrap, CSS",
-    image: "/img/proto3.png",
+    image: "/img/projects/bondi.png",
     alt: "Bondi creative studio website preview",
     demo: "https://bondi-puce.vercel.app",
     github: "https://github.com/MontherOuda/proj-1-bootstrap"
@@ -46,7 +46,7 @@ export const PROJECTS = [
     type: "Hotel Website",
     description: "An Arabic hotel website with room highlights, hotel information and contact pages.",
     tech: "HTML, CSS, JavaScript",
-    image: "/img/proto1 (2).png",
+    image: "/img/projects/hbs.png",
     alt: "HBS Arabic hotel website preview",
     demo: "https://hbs-bay.vercel.app",
     github: "https://github.com/MontherOuda/template2"
@@ -59,7 +59,7 @@ export const PROJECTS = [
     type: "Agency Website",
     description: "A minimal agency website with a distinctive hero, services, portfolio and team sections.",
     tech: "HTML, CSS",
-    image: "/img/proto5.png",
+    image: "/img/projects/leon.png",
     alt: "Leon creative agency website preview",
     demo: "https://leon-ten-plum.vercel.app",
     github: "https://github.com/MontherOuda/template1"
@@ -72,7 +72,7 @@ export const PROJECTS = [
     type: "Book Store Website",
     description: "A bookstore landing page for browsing collections, featured reading and upcoming events.",
     tech: "HTML, CSS, JavaScript",
-    image: "/img/proto6.png",
+    image: "/img/projects/book-store.png",
     alt: "Chapters bookstore website preview",
     demo: "https://book-store-chapters.vercel.app",
     github: "https://github.com/MontherOuda/bookStore"
@@ -85,7 +85,7 @@ export const PROJECTS = [
     type: "Education and Activities Platform",
     description: "An Arabic platform presenting education, training and youth programs.",
     tech: "HTML, CSS, JavaScript",
-    image: "/img/shots_3.png",
+    image: "/img/projects/activities.png",
     alt: "Web portfolio and services preview for ACtivities",
     demo: "https://activities-five-zeta.vercel.app",
     github: "https://github.com/MontherOuda/ACtivities"
@@ -98,7 +98,7 @@ export const PROJECTS = [
     type: "Hotel Website",
     description: "A hotel booking website with room information and a hotel focused landing page.",
     tech: "HTML, CSS, JavaScript",
-    image: "/img/proto4.png",
+    image: "/img/projects/hotel-booking.png",
     alt: "Hotel booking website preview",
     demo: "https://hotelbs-puce.vercel.app",
     github: "https://github.com/MontherOuda/hotelbs"
@@ -111,7 +111,7 @@ export const PROJECTS = [
     type: "Login Interface",
     description: "A calm sign in interface with theme controls, responsive form states and subtle motion.",
     tech: "HTML, CSS, JavaScript, GSAP",
-    image: "/img/shutterstock_442003.png",
+    image: "/img/projects/login.png",
     alt: "Login interface and web development preview",
     demo: "https://login-rho-sand.vercel.app",
     github: "https://github.com/MontherOuda/a-login-page"
@@ -124,9 +124,22 @@ export const PROJECTS = [
     type: "E-Commerce Website",
     description: "A responsive ecommerce template with product focused sections and a bright storefront style.",
     tech: "HTML, CSS, JavaScript",
-    image: "/img/proto1.png",
+    image: "/img/projects/pixie.png",
     alt: "Ecommerce storefront preview for Pixie",
     demo: "https://2114pixie.vercel.app",
     github: "https://github.com/MontherOuda/2114_pixie"
+  },
+  {
+    id: "my-cv",
+    category: "web-development",
+    title: "My-CV — Monther Owda",
+    shortTitle: "My-CV",
+    type: "Portfolio Website",
+    description: "A personal portfolio showcasing web development projects and services.",
+    tech: "Vue, HTML, CSS, JavaScript",
+    image: "/img/projects/my-cv.png",
+    alt: "Monther Owda portfolio homepage screenshot",
+    demo: "https://my-cv-theta-two.vercel.app",
+    github: "https://github.com/MontherOuda"
   }
 ];
